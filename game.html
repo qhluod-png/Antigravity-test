@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="贪吃蛇网页游戏 — 游戏主界面">
+    <title>🐍 贪吃蛇 — 游戏</title>
+    <link rel="stylesheet" href="css/index.css">
+    <style>
+        /* 游戏页面专用样式 */
+        .game-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .game-controls {
+            margin-top: 20px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .game-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            margin-bottom: 16px;
+        }
+
+        .game-canvas-area {
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-links {
+            margin-top: 20px;
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        /* 移动端方向键 */
+        .mobile-controls {
+            display: none;
+            margin-top: 16px;
+            gap: 8px;
+        }
+
+        .mobile-controls .d-btn {
+            width: 52px;
+            height: 52px;
+            border: 1px solid var(--border-panel);
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-primary);
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .mobile-controls .d-btn:active {
+            background: rgba(6, 182, 212, 0.3);
+        }
+
+        .dpad {
+            display: grid;
+            grid-template-columns: repeat(3, 52px);
+            grid-template-rows: repeat(3, 52px);
+            gap: 4px;
+            justify-content: center;
+        }
+
+        .dpad-spacer {
+            visibility: hidden;
+        }
+
+        @media (max-width: 600px) {
+            .mobile-controls {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 动态背景球体 -->
+    <div class="bg-orb bg-orb--cyan"></div>
+    <div class="bg-orb bg-orb--fuchsia"></div>
+
+    <div class="container container--wide">
+        <div class="glass-panel flex-col">
+            <!-- 用户信息栏 -->
+            <div class="user-bar">
+                <div class="user-bar__name">
+                    <div class="user-bar__avatar" id="userAvatar"></div>
+                    <span id="userName"></span>
+                </div>
+                <div class="score-display">
+                    🏆 <span class="score-display__value" id="scoreValue">0</span>
+                </div>
+            </div>
+
+            <!-- 游戏画布 -->
+            <div class="game-canvas-area">
+                <div class="canvas-wrapper">
+                    <canvas id="gameCanvas" width="400" height="400"></canvas>
+                </div>
+            </div>
+
+            <!-- 控制按钮 -->
+            <div class="game-controls">
+                <button id="startBtn" class="btn-neon btn-neon--cyan">▶ 开始游戏</button>
+                <button id="pauseBtn" class="btn-neon btn-neon--ghost" style="display: none;">⏸ 暂停</button>
+                <button id="restartBtn" class="btn-neon btn-neon--ghost" style="display: none;">🔄 重新开始</button>
+            </div>
+
+            <!-- 移动端虚拟方向键 -->
+            <div class="mobile-controls">
+                <div class="dpad">
+                    <div class="dpad-spacer"></div>
+                    <button class="d-btn" data-dir="up">↑</button>
+                    <div class="dpad-spacer"></div>
+                    <button class="d-btn" data-dir="left">←</button>
+                    <div class="dpad-spacer"></div>
+                    <button class="d-btn" data-dir="right">→</button>
+                    <div class="dpad-spacer"></div>
+                    <button class="d-btn" data-dir="down">↓</button>
+                    <div class="dpad-spacer"></div>
+                </div>
+            </div>
+
+            <!-- 导航链接 -->
+            <div class="nav-links">
+                <a href="records.html" class="btn-neon btn-neon--ghost">📊 排行榜</a>
+                <button id="logoutBtn" class="btn-neon btn-neon--ghost">🚪 退出登录</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 游戏结束模态框 -->
+    <div class="modal-overlay" id="gameOverModal">
+        <div class="modal-content">
+            <h2 class="gradient-title gradient-title--sm">游戏结束</h2>
+            <div class="modal-content__score" id="finalScore">0</div>
+            <p class="modal-content__label">最终得分</p>
+            <div class="btn-group">
+                <button id="modalRestartBtn" class="btn-neon btn-neon--cyan">🔄 再来一局</button>
+                <a href="records.html" class="btn-neon btn-neon--ghost">📊 排行榜</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/snake.js"></script>
+    <script src="js/game.js"></script>
+</body>
+
+</html>

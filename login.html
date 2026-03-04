@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="贪吃蛇网页游戏 — 登录页面">
+  <title>🐍 贪吃蛇 — 登录</title>
+  <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+  <!-- 动态背景球体 -->
+  <div class="bg-orb bg-orb--cyan"></div>
+  <div class="bg-orb bg-orb--fuchsia"></div>
+
+  <div class="container">
+    <div class="glass-panel flex-col">
+      <!-- 标题区 -->
+      <h1 class="gradient-title">🐍 贪吃蛇</h1>
+      <p class="subtitle">经典重现 · 霓虹之夜</p>
+
+      <!-- 登录表单 -->
+      <form id="loginForm" style="width: 100%;" autocomplete="off">
+        <div class="mb-24">
+          <input type="text" id="usernameInput" class="input-glow" placeholder="请输入你的昵称" maxlength="12" required
+            autofocus>
+        </div>
+        <button type="submit" id="loginBtn" class="btn-neon btn-neon--cyan" style="width: 100%;">
+          进入游戏
+        </button>
+      </form>
+
+      <!-- 分隔线 -->
+      <div style="display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 20px;">
+        <div style="flex: 1; height: 1px; background: var(--border-panel);"></div>
+        <span style="color: var(--text-muted); font-size: 0.85rem;">或者</span>
+        <div style="flex: 1; height: 1px; background: var(--border-panel);"></div>
+      </div>
+
+      <!-- 游客模式按钮 -->
+      <button id="guestBtn" class="btn-neon btn-neon--ghost mt-16" style="width: 100%;">
+        👤 游客模式
+      </button>
+
+      <p class="info-text mt-24">输入昵称或以游客身份体验 ✨</p>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/login.js"></script>
+</body>
+
+</html>

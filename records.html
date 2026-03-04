@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="贪吃蛇网页游戏 — 排行榜与游戏记录">
+    <title>🐍 贪吃蛇 — 排行榜</title>
+    <link rel="stylesheet" href="css/index.css">
+    <style>
+        .records-container {
+            max-height: 420px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+        }
+
+        .records-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .records-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .records-container::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 3px;
+        }
+
+        .login-time {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 动态背景球体 -->
+    <div class="bg-orb bg-orb--cyan"></div>
+    <div class="bg-orb bg-orb--fuchsia"></div>
+
+    <div class="container container--wide">
+        <div class="glass-panel flex-col">
+            <!-- 标题 -->
+            <h1 class="gradient-title gradient-title--sm">📊 排行榜</h1>
+            <p id="loginTimeInfo" class="login-time"></p>
+
+            <!-- 标签页切换 -->
+            <div class="tabs">
+                <button class="tab active" id="tabAll" data-tab="all">全部排行</button>
+                <button class="tab" id="tabMine" data-tab="mine">我的记录</button>
+            </div>
+
+            <!-- 全部排行 -->
+            <div class="records-container" id="allRecords">
+                <table class="table-glass">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">排名</th>
+                            <th>玩家</th>
+                            <th style="width: 80px;">最高分</th>
+                            <th style="width: 150px;">时间</th>
+                        </tr>
+                    </thead>
+                    <tbody id="allBody"></tbody>
+                </table>
+            </div>
+
+            <!-- 我的记录 -->
+            <div class="records-container" id="myRecords" style="display: none;">
+                <table class="table-glass">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">#</th>
+                            <th style="width: 80px;">分数</th>
+                            <th>游戏时间</th>
+                        </tr>
+                    </thead>
+                    <tbody id="myBody"></tbody>
+                </table>
+            </div>
+
+            <!-- 空状态 -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-state__icon">🎮</div>
+                <p>还没有任何游戏记录<br>快去开始你的第一局吧！</p>
+            </div>
+
+            <!-- 导航 -->
+            <div class="btn-group mt-24">
+                <a href="game.html" class="btn-neon btn-neon--cyan">🎮 返回游戏</a>
+                <a href="login.html" id="backLoginBtn" class="btn-neon btn-neon--ghost">🚪 退出登录</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/records.js"></script>
+</body>
+
+</html>
